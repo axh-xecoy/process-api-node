@@ -1,0 +1,22 @@
+
+[package]
+authors = ["AXH-xecoy <axh@xecoy.com>"]
+edition = "2021"
+name = "process_api_node"
+version = "0.1.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+napi = { version = "3.0.0", features = ["napi6"] }
+napi-derive = "3.0.0"
+process-api = { git = "https://github.com/axh-xecoy/process-api", tag = "0.2"}
+windows = { version = "0.61.3", features = ["Win32_Foundation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+lto = true
+strip = "symbols"
